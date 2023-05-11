@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_travel_news_app/config/app_theme.dart';
+import 'package:flutter_travel_news_app/config/custom_icons.dart';
 
 class HorizontalCardWidget extends StatelessWidget {
-  const HorizontalCardWidget({Key? key}) : super(key: key);
+  final String imageUrl;
+  const HorizontalCardWidget({
+    Key? key,
+    required this.imageUrl,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +24,7 @@ class HorizontalCardWidget extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(20),
                   child: Image.network(
-                    'https://i.imgur.com/LjVaJRx.jpg',
+                    imageUrl,
                     height: 70,
                     width: 70,
                     fit: BoxFit.cover,
@@ -40,7 +45,7 @@ class HorizontalCardWidget extends StatelessWidget {
                 children: [
                   Text(
                     'Top Trending Islands in 2023',
-                    style: MyTheme.titleMedium,
+                    style: MyTheme.titleSmall,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
